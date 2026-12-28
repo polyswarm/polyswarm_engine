@@ -1,5 +1,5 @@
 # flake8: noqa
-__VERSION__ = '3.2.5'
+__VERSION__ = '3.2.6'
 
 from .bidutils import (
     bid_max,

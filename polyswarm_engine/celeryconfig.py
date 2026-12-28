@@ -62,6 +62,8 @@ class CeleryConfig:
         from polyswarm_engine.settings import (
             PSENGINE_BROKER_URL,
             PSENGINE_BROKER_VHOST,
+            PSENGINE_BROKER_HEARTBEAT,
+            PSENGINE_CONNECTION_NAME,
             PSENGINE_WORKER_CONCURRENCY,
             PSENGINE_WORKER_MAX_TASKS_PER_CHILD,
             PSENGINE_WORKER_PREFETCH_MULTIPLIER,
@@ -72,7 +74,7 @@ class CeleryConfig:
         vhost = PSENGINE_BROKER_VHOST
 
         self.broker_url = f'{broker}/{vhost}' if vhost else broker
-        self.broker_heartbeat = None
+        self.broker_heartbeat = PSENGINE_BROKER_HEARTBEAT
         self.broker_connection_retry_on_startup = True
         self.result_backend = None
         self.task_ignore_result = True
@@ -96,6 +98,7 @@ class CeleryConfig:
             'interval_max': 0.5,
             'fanout_prefix': True,
             'fanout_patterns': True,
+            'client_properties': {'connection_name': PSENGINE_CONNECTION_NAME},
         }
 
         # Allows general settings override by user.

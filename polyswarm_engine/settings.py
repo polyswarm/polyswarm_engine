@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 import platform
 import shutil
+import socket
 
 #: The queue system URL used by Celery
 PSENGINE_BROKER_URL = os.getenv('PSENGINE_BROKER_URL', 'amqp://user:password@rabbitmq:5672')
@@ -35,6 +36,10 @@ PSENGINE_WEBHOOK_SECRET = os.getenv('PSENGINE_WEBHOOK_SECRET')
 PSENGINE_WORKER_CONCURRENCY: int = int(os.getenv('PSENGINE_WORKER_CONCURRENCY', '1'))
 PSENGINE_WORKER_PREFETCH_MULTIPLIER: int = int(os.getenv('PSENGINE_WORKER_PREFETCH_MULTIPLIER', '1'))
 PSENGINE_WORKER_MAX_TASKS_PER_CHILD: int = int(os.getenv('PSENGINE_WORKER_MAX_TASKS_PER_CHILD', '1000'))
+#: AMQP heartbeat in seconds; the broker may negotiate it lower. 0 disables it.
+PSENGINE_BROKER_HEARTBEAT: int = int(os.getenv('PSENGINE_BROKER_HEARTBEAT', '60'))
+#: Name shown by RabbitMQ for connections of this process. Defaults to the hostname.
+PSENGINE_CONNECTION_NAME: str = os.getenv('PSENGINE_CONNECTION_NAME') or socket.gethostname()
 PSENGINE_TASK_ALWAYS_EAGER: bool = bool(int(os.getenv('PSENGINE_TASK_ALWAYS_EAGER', '0')))
 
 #: Name of the Celery task that processes the delivery of assertions and votes.
